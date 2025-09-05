@@ -1,0 +1,271 @@
+.star-border-container {
+  display: inline-block;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  /* Reset all default button styles */
+  border: none;
+  outline: none;
+  background: none;
+  margin: 0;
+  padding: 2px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  text-decoration: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  box-shadow: none;
+  transition: all 0.3s ease;
+}
+
+/* Responsive design for StarBorder */
+@media (max-width: 480px) {
+  .star-border-container {
+    border-radius: 15px;
+    padding: 1px;
+  }
+}
+
+@media (max-width: 768px) {
+  .star-border-container {
+    border-radius: 18px;
+  }
+}
+
+.star-border-container:focus,
+.star-border-container:active,
+.star-border-container:hover {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: translateY(-2px);
+}
+
+.border-gradient-bottom {
+  position: absolute;
+  width: 150%;
+  height: 2px;
+  opacity: 0.9;
+  bottom: 0;
+  left: -25%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 20%,
+    currentColor 50%,
+    rgba(255, 255, 255, 0.1) 80%,
+    transparent 100%
+  );
+  animation: star-movement-bottom linear infinite;
+  z-index: 2;
+  box-shadow: 0 0 10px currentColor;
+  filter: blur(0.5px);
+}
+
+.border-gradient-top {
+  position: absolute;
+  opacity: 0.9;
+  width: 150%;
+  height: 2px;
+  top: 0;
+  right: -25%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 20%,
+    currentColor 50%,
+    rgba(255, 255, 255, 0.1) 80%,
+    transparent 100%
+  );
+  animation: star-movement-top linear infinite;
+  z-index: 2;
+  box-shadow: 0 0 10px currentColor;
+  filter: blur(0.5px);
+}
+
+/* Responsive styles for border gradients */
+@media (max-width: 480px) {
+  .border-gradient-bottom,
+  .border-gradient-top {
+    width: 120%;
+    height: 1.5px;
+    box-shadow: 0 0 6px currentColor;
+  }
+
+  .border-gradient-bottom {
+    left: -10%;
+  }
+
+  .border-gradient-top {
+    right: -10%;
+  }
+}
+
+@media (max-width: 768px) {
+  .border-gradient-bottom,
+  .border-gradient-top {
+    width: 130%;
+    height: 1.8px;
+    box-shadow: 0 0 8px currentColor;
+  }
+
+  .border-gradient-bottom {
+    left: -15%;
+  }
+
+  .border-gradient-top {
+    right: -15%;
+  }
+}
+
+.inner-content {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(20, 20, 30, 0.95) 50%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+  padding: 10px 26px;
+  border-radius: 18px;
+  z-index: 1;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.star-border-container:hover .inner-content {
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 20, 0.95) 0%,
+    rgba(30, 30, 40, 0.98) 50%,
+    rgba(10, 10, 20, 0.95) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive styles for inner content */
+@media (max-width: 480px) {
+  .inner-content {
+    font-size: 12px;
+    padding: 6px 16px;
+    border-radius: 13px;
+  }
+}
+
+@media (max-width: 768px) {
+  .inner-content {
+    font-size: 14px;
+    padding: 8px 20px;
+    border-radius: 16px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .inner-content {
+    font-size: 17px;
+    padding: 12px 30px;
+  }
+}
+
+@keyframes star-movement-bottom {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.2;
+  }
+  25% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0.2;
+  }
+}
+
+@keyframes star-movement-top {
+  0% {
+    transform: translateX(100%);
+    opacity: 0.2;
+  }
+  25% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0.2;
+  }
+}
+
+/* Corner glow effects */
+.star-border-container::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  border-radius: 22px;
+  z-index: 0;
+  opacity: 0.3;
+  animation: rotate-glow 8s linear infinite;
+}
+
+@keyframes rotate-glow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Subtle pulsing effect */
+.star-border-container:hover::before {
+  opacity: 0.5;
+  animation: rotate-glow 4s linear infinite;
+}
+
+/* Add a subtle gradient background to the container */
+.star-border-container::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.02) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  border-radius: 19px;
+  z-index: 0;
+  pointer-events: none;
+}
